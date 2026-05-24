@@ -1,0 +1,9 @@
+@import './fonts.css';
+@import './tailwind.css';
+@import './theme.css';
+
+html.dashboard-shell,
+body.dashboard-shell {
+  height: 100%;
+  overflow: hidden;
+}

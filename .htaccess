@@ -1,0 +1,28 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase "/Medibook GP/"
+
+  # Laravel API — pass through unchanged
+  RewriteRule ^backend/public/ - [L]
+
+  # Vite build: /Medibook GP/assets/* → dist/assets/*
+  RewriteRule ^assets/(.*)$ dist/assets/$1 [L,QSA]
+
+  # Public files from Vite public/ folder
+  RewriteRule ^(favicon\.svg)$ dist/$1 [L]
+
+  # Allow direct access to dist/ subtree
+  RewriteRule ^dist/ - [L]
+
+  # Real files and folders in project root
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # SPA: all app routes (dashboard, login, etc.) → single index.html
+  RewriteRule ^ dist/index.html [L]
+</IfModule>
+
+<IfModule mod_dir.c>
+  DirectoryIndex dist/index.html
+</IfModule>
